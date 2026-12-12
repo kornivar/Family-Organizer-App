@@ -8,6 +8,7 @@ namespace MauiApp1
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(AuthPage), typeof(AuthPage));
+            Routing.RegisterRoute(nameof(InviteCodePage), typeof(InviteCodePage));
         }
     }
 }
