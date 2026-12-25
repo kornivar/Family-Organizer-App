@@ -7,7 +7,8 @@ namespace MauiApp1
         public AppShell()
         {
             InitializeComponent();
-            Routing.RegisterRoute(nameof(AuthPage), typeof(AuthPage));
+            Routing.RegisterRoute(nameof(SignInPage), typeof(SignInPage));
+            Routing.RegisterRoute(nameof(SignUpPage), typeof(SignUpPage));
             Routing.RegisterRoute(nameof(InviteCodePage), typeof(InviteCodePage));
         }
     }

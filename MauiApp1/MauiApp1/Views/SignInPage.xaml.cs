@@ -1,8 +1,8 @@
 namespace MauiApp1.Views;
 
-public partial class AuthPage : ContentPage
+public partial class SignInPage : ContentPage
 {
-    public AuthPage()
+    public SignInPage()
     {
         InitializeComponent();
     }

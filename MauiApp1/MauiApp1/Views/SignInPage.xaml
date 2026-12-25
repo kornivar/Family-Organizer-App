@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiApp1.Views.AuthPage"
+             x:Class="MauiApp1.Views.SignInPage"
              Shell.NavBarIsVisible="False"
              BackgroundColor="#FFFFFF">
 
@@ -81,8 +81,8 @@
                    Margin="0,4,0,4">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text="Є код запрошення? " TextColor="#333333" />
-                        <Span Text="Введіть його тут"
+                        <Span Text="Хочете легко додати свою дитину до групи?&#x0a;" TextColor="#333333" />
+                        <Span Text="Введіть код запрошення тут"
                               TextColor="#6B5CE7"
                               TextDecorations="Underline">
                             <Span.GestureRecognizers>

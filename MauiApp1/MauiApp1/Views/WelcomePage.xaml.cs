@@ -13,7 +13,7 @@ namespace MauiApp1.Views
 
         private async void OnGetStartedClicked(object? sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync(nameof(AuthPage));
+            await Shell.Current.GoToAsync(nameof(SignUpPage));
         }
     }
 }
