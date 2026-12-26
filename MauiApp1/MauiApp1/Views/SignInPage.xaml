@@ -81,10 +81,11 @@
                    Margin="0,4,0,4">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text="Хочете легко додати свою дитину до групи?&#x0a;" TextColor="#333333" />
-                        <Span Text="Введіть код запрошення тут"
-                              TextColor="#6B5CE7"
-                              TextDecorations="Underline">
+                        <Span Text="Увійти до " />
+                        <Span Text="гостьового акаунту дитини&#x0a;" FontAttributes="Bold" />
+                        <Span Text="Ввести код запрошення"
+                                  TextColor="#6B5CE7"
+                                  TextDecorations="Underline">
                             <Span.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnInviteLinkTapped" />
                             </Span.GestureRecognizers>

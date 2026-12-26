@@ -2,12 +2,124 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp1.Views.InviteCodePage"
+             Shell.NavBarIsVisible="False"
              BackgroundColor="#FFFFFF">
 
-    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
-        <Label Text="Invite Code (Stub)"
-               FontSize="20"
-               TextColor="#111111" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="Auto,*" Padding="24,16">
 
+        <!-- Back button -->
+        <ImageButton Grid.Row="0"
+                     Source="back_arrow_512.png"
+                     BackgroundColor="Transparent"
+                     WidthRequest="36"
+                     HeightRequest="36"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Center"
+                     Clicked="OnBackClicked" />
+
+        <!-- Center content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Fill"
+                                 Spacing="18"
+                                 Padding="0,24">
+
+                <!-- Broken/linked chain icon -->
+                <Image Source="chain_invite_512.png"
+                       WidthRequest="84"
+                       HeightRequest="84"
+                       HorizontalOptions="Center"
+                       Aspect="AspectFit" />
+
+                <!-- Heading -->
+                <Label Text="Приєднатися до сімейної групи"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111111"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Invite code input -->
+                <Border BackgroundColor="#FFFFFF"
+                        Stroke="#C8C8C8"
+                        StrokeThickness="1.5"
+                        Padding="14,4">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Entry x:Name="InviteCodeEntry"
+                           Placeholder="xxx - xxx - xxx - xxx"
+                           PlaceholderColor="#9E9E9E"
+                           TextColor="#111111"
+                           HorizontalTextAlignment="Center"
+                           CharacterSpacing="1.5"
+                           MaxLength="25"
+                           FontSize="16"
+                           BackgroundColor="Transparent" />
+                </Border>
+
+                <!-- Join button -->
+                <Button Text="Приєднатися"
+                        BackgroundColor="#7B5CE6"
+                        TextColor="#FFFFFF"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        Clicked="OnJoinClicked" />
+
+                <!-- Hint + expandable explanation trigger -->
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label FontSize="14" HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Немає запрошення? " TextColor="#333333" />
+                                <Span Text="Як його одержати?"
+                                      TextColor="#6B5CE7"
+                                      TextDecorations="Underline">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnHowToGetInviteTapped" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Label x:Name="ChildAccountToggleLabel"
+                           Text="Детальніше про гостьовий акаунт дитини ▾"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#6B5CE7"
+                           HorizontalTextAlignment="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnToggleChildAccountInfoTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+
+                <!-- Expandable technical explanation -->
+                <Border x:Name="ChildAccountInfoBorder"
+                        IsVisible="False"
+                        BackgroundColor="#F7F5FF"
+                        Stroke="#D8CFFB"
+                        StrokeThickness="1"
+                        Padding="14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label FontSize="13"
+                           TextColor="#333333"
+                           LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Акаунт, створений за кодом без реєстрації, прив'язаний до групи та " />
+                                <Span Text="буде видалений у разі видалення групи" FontAttributes="Bold" />
+                                <Span Text=". Щоб зберегти його назавжди, у налаштуваннях профілю достатньо прив'язати пошту та задати пароль." />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>
