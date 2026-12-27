@@ -17,9 +17,13 @@ public partial class InviteCodePage : ContentPage
     private async void OnJoinClicked(object sender, EventArgs e)
     {
         var code = InviteCodeEntry.Text?.Trim();
-        _ = code;
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            await DisplayAlert("Код", "Введіть код запрошення.", "OK");
+            return;
+        }
 
-        await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+        await Shell.Current.GoToAsync(nameof(GuestProfilesPage));
     }
 
     private async void OnHowToGetInviteTapped(object sender, TappedEventArgs e)

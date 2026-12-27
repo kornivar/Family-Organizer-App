@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             x:Class="MauiApp1.Views.GuestProfilesPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FFFFFF">
+
+    <Grid RowDefinitions="Auto,*" Padding="24,16">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" HeightRequest="44">
+            <ImageButton Source="back_arrow_512.png"
+                         BackgroundColor="Transparent"
+                         WidthRequest="36"
+                         HeightRequest="36"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Center"
+                         Clicked="OnBackClicked" />
+
+            <Label x:Name="HeaderTitleLabel"
+                   Text="Гостьові акаунти"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#111111"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center"
+                   InputTransparent="True" />
+        </Grid>
+
+        <!-- Mode 1: Existing guest profiles list -->
+        <Grid Grid.Row="1"
+              x:Name="ListModeGrid"
+              RowDefinitions="Auto,*,Auto"
+              RowSpacing="16"
+              Padding="0,16,0,8">
+
+            <Label Grid.Row="0"
+                   Text="Оберіть свій профіль у сімейній групі"
+                   FontSize="15"
+                   TextColor="#666666"
+                   HorizontalTextAlignment="Center" />
+
+            <CollectionView Grid.Row="1"
+                            x:Name="ProfilesCollectionView"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:GuestProfile">
+                        <Border BackgroundColor="#FFFFFF"
+                                Stroke="#C8C8C8"
+                                StrokeThickness="1.5"
+                                Padding="16,14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnProfileTapped"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border BackgroundColor="#F3EFFE"
+                                        StrokeThickness="0"
+                                        WidthRequest="44"
+                                        HeightRequest="44">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="22" />
+                                    </Border.StrokeShape>
+                                    <Image Source="{Binding AvatarSource}"
+                                           WidthRequest="48"
+                                           HeightRequest="48"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           Aspect="AspectFit" />
+                                </Border>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding DisplayName}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#111111"
+                                       VerticalOptions="Center" />
+
+                                <Image Grid.Column="2"
+                                       Source="lock_icon_256.png"
+                                       WidthRequest="20"
+                                       HeightRequest="20"
+                                       VerticalOptions="Center"
+                                       Aspect="AspectFit"
+                                       IsVisible="{Binding HasPassword}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <VerticalStackLayout Grid.Row="2" Spacing="10">
+                <Button Text="Немає свого акаунта? Додати"
+                        BackgroundColor="#7B5CE6"
+                        TextColor="#FFFFFF"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        Clicked="OnSwitchToCreateClicked" />
+
+                <Label Text="Тимчасовий акаунт видалиться разом із групою, якщо не прив'язати пошту та пароль."
+                       FontSize="12"
+                       TextColor="#666666"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Mode 2: Create new guest profile -->
+        <ScrollView Grid.Row="1"
+                    x:Name="CreateModeScrollView"
+                    IsVisible="False">
+            <VerticalStackLayout Spacing="16" Padding="0,16,0,16">
+
+                <Label Text="Створити гостьовий акаунт"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111111"
+                       HorizontalTextAlignment="Center" />
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ім'я або нікнейм"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111" />
+                    <Border BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="GuestNameEntry"
+                               Placeholder="Наприклад, Максим"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               MaxLength="32"
+                               FontSize="15"
+                               BackgroundColor="Transparent" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Switch x:Name="UsePasswordSwitch"
+                            OnColor="#7B5CE6"
+                            Toggled="OnUsePasswordToggled" />
+                    <Label Text="Захистити паролем (щоб не зайшли інші діти)"
+                           FontSize="14"
+                           TextColor="#333333"
+                           VerticalOptions="Center"
+                           LineBreakMode="WordWrap"
+                           MaximumWidthRequest="270" />
+                </HorizontalStackLayout>
+
+                <VerticalStackLayout x:Name="GuestPasswordSection"
+                                     IsVisible="False"
+                                     Spacing="8">
+                    <Label Text="Пароль"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111" />
+                    <Border BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="GuestPasswordEntry"
+                               Placeholder="••••••••"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               IsPassword="True"
+                               FontSize="15"
+                               BackgroundColor="Transparent" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Button Text="Створити та увійти"
+                        BackgroundColor="#7B5CE6"
+                        TextColor="#FFFFFF"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        Margin="0,8,0,0"
+                        Clicked="OnCreateGuestClicked" />
+
+                <Button x:Name="BackToListButton"
+                        Text="Назад до списку акаунтів"
+                        BackgroundColor="Transparent"
+                        TextColor="#6B5CE7"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        Clicked="OnBackToListClicked" />
+
+                <Border BackgroundColor="#F7F5FF"
+                        Stroke="#D8CFFB"
+                        StrokeThickness="1"
+                        Padding="14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label Text="Гостьовий акаунт прив'язаний до групи та буде видалений при видаленні групи. Зробити його постійним можна у профілі, прив'язавши пошту й пароль."
+                           FontSize="13"
+                           TextColor="#333333" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Local modal overlay for password entry -->
+        <Grid Grid.Row="0"
+              Grid.RowSpan="2"
+              x:Name="PasswordOverlay"
+              IsVisible="False"
+              BackgroundColor="#88000000"
+              Padding="24">
+
+            <Border BackgroundColor="#FFFFFF"
+                    StrokeThickness="0"
+                    VerticalOptions="Center"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+                    <Label x:Name="OverlayTitleLabel"
+                           Text="Пароль профілю"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#111111"
+                           HorizontalTextAlignment="Center" />
+
+                    <Border BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="OverlayPasswordEntry"
+                               Placeholder="Введіть пароль"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               IsPassword="True"
+                               FontSize="15"
+                               BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="Скасувати"
+                                BackgroundColor="#E5E5E5"
+                                TextColor="#111111"
+                                HeightRequest="48"
+                                CornerRadius="12"
+                                Clicked="OnCancelPasswordOverlayClicked" />
+
+                        <Button Grid.Column="1"
+                                Text="Увійти"
+                                BackgroundColor="#7B5CE6"
+                                TextColor="#FFFFFF"
+                                FontAttributes="Bold"
+                                HeightRequest="48"
+                                CornerRadius="12"
+                                Clicked="OnConfirmPasswordOverlayClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>
