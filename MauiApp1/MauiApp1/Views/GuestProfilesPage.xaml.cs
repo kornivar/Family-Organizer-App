@@ -1,10 +1,12 @@
 ﻿using System.Collections.ObjectModel;
 using MauiApp1.Models;
+using MauiApp1.Services;
 
 namespace MauiApp1.Views;
 
 public partial class GuestProfilesPage : ContentPage
 {
+
     private readonly ObservableCollection<GuestProfile> _profiles =
     [
         new() { Id = "g1", DisplayName = "Максим", AvatarSource = "panda_128.png", HasPassword = true },
@@ -12,6 +14,7 @@ public partial class GuestProfilesPage : ContentPage
     ];
 
     private GuestProfile? _selectedProfile;
+
 
     public GuestProfilesPage()
     {
@@ -27,6 +30,7 @@ public partial class GuestProfilesPage : ContentPage
         BackToListButton.IsVisible = _profiles.Count > 0;
         HeaderTitleLabel.Text = showCreate ? "Новий гість" : "Гостьові акаунти";
     }
+
 
     private async void OnBackClicked(object sender, EventArgs e)
     {
@@ -46,15 +50,18 @@ public partial class GuestProfilesPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
+
     private void OnSwitchToCreateClicked(object sender, EventArgs e)
     {
         SetMode(showCreate: true);
     }
 
+
     private void OnBackToListClicked(object sender, EventArgs e)
     {
         SetMode(showCreate: false);
     }
+
 
     private void OnUsePasswordToggled(object sender, ToggledEventArgs e)
     {
@@ -64,6 +71,7 @@ public partial class GuestProfilesPage : ContentPage
             GuestPasswordEntry.Text = string.Empty;
         }
     }
+
 
     private async void OnProfileTapped(object sender, TappedEventArgs e)
     {
@@ -90,11 +98,17 @@ public partial class GuestProfilesPage : ContentPage
         _selectedProfile = null;
     }
 
+
     private async void OnConfirmPasswordOverlayClicked(object sender, EventArgs e)
     {
-        // Stub without a backend: When connecting to the API, the password will be verified on the server
-        var enteredPassword = OverlayPasswordEntry.Text;
-        _ = enteredPassword;
+        var (isValid, errorMessage) = AuthValidationService.ValidatePin(OverlayPasswordEntry.Text);
+        if (!isValid)
+        {
+            await DisplayAlert("Помилка", errorMessage!, "OK");
+            return;
+        }
+
+        // When connecting to the API, the PIN will be verified on the server
         _ = _selectedProfile;
 
         PasswordOverlay.IsVisible = false;
@@ -102,6 +116,7 @@ public partial class GuestProfilesPage : ContentPage
 
         await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
     }
+
 
     private async void OnCreateGuestClicked(object sender, EventArgs e)
     {
@@ -112,14 +127,23 @@ public partial class GuestProfilesPage : ContentPage
             return;
         }
 
-        var hasPassword = UsePasswordSwitch.IsToggled && !string.IsNullOrEmpty(GuestPasswordEntry.Text);
+        var usePin = UsePasswordSwitch.IsToggled;
+        if (usePin)
+        {
+            var (isValid, errorMessage) = AuthValidationService.ValidatePin(GuestPasswordEntry.Text);
+            if (!isValid)
+            {
+                await DisplayAlert("Помилка", errorMessage!, "OK");
+                return;
+            }
+        }
 
         _profiles.Add(new GuestProfile
         {
             Id = Guid.NewGuid().ToString("N"),
             DisplayName = name,
-            AvatarSource = "avatar_default_256.png",
-            HasPassword = hasPassword
+            AvatarSource = "avatar_default.png",
+            HasPassword = usePin
         });
 
         GuestNameEntry.Text = string.Empty;

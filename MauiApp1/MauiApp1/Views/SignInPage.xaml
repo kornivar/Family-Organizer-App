@@ -114,7 +114,7 @@
                            HeightRequest="24"
                            VerticalOptions="Center"
                            Aspect="AspectFit" />
-                    <Label Text="Зареєструватися з Google"
+                    <Label Text="Увійти з Google"
                            TextColor="#FFFFFF"
                            FontSize="16"
                            FontAttributes="Bold"

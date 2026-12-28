@@ -153,7 +153,7 @@
                     <Switch x:Name="UsePasswordSwitch"
                             OnColor="#7B5CE6"
                             Toggled="OnUsePasswordToggled" />
-                    <Label Text="Захистити паролем (щоб не зайшли інші діти)"
+                    <Label Text="Використовувати PIN-код (якщо в группі декілька акаунтів)"
                            FontSize="14"
                            TextColor="#333333"
                            VerticalOptions="Center"
@@ -164,7 +164,7 @@
                 <VerticalStackLayout x:Name="GuestPasswordSection"
                                      IsVisible="False"
                                      Spacing="8">
-                    <Label Text="Пароль"
+                    <Label Text="PIN-код (від 4 цифр)"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
@@ -176,9 +176,11 @@
                             <RoundRectangle CornerRadius="14" />
                         </Border.StrokeShape>
                         <Entry x:Name="GuestPasswordEntry"
-                               Placeholder="••••••••"
+                               Placeholder="1234"
                                PlaceholderColor="#9E9E9E"
                                TextColor="#111111"
+                               Keyboard="Numeric"
+                               MaxLength="8"
                                IsPassword="True"
                                FontSize="15"
                                BackgroundColor="Transparent" />
@@ -218,7 +220,7 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- Local modal overlay for password entry -->
+        <!-- Local modal overlay for PIN entry -->
         <Grid Grid.Row="0"
               Grid.RowSpan="2"
               x:Name="PasswordOverlay"
@@ -236,7 +238,7 @@
 
                 <VerticalStackLayout Spacing="14">
                     <Label x:Name="OverlayTitleLabel"
-                           Text="Пароль профілю"
+                           Text="PIN-код профілю"
                            FontSize="18"
                            FontAttributes="Bold"
                            TextColor="#111111"
@@ -250,9 +252,11 @@
                             <RoundRectangle CornerRadius="14" />
                         </Border.StrokeShape>
                         <Entry x:Name="OverlayPasswordEntry"
-                               Placeholder="Введіть пароль"
+                               Placeholder="Введіть PIN-код"
                                PlaceholderColor="#9E9E9E"
                                TextColor="#111111"
+                               Keyboard="Numeric"
+                               MaxLength="8"
                                IsPassword="True"
                                FontSize="15"
                                BackgroundColor="Transparent" />
