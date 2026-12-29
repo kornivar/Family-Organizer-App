@@ -10,47 +10,61 @@
         <VerticalStackLayout Grid.Row="1" Spacing="16">
 
             <!-- Mail -->
-            <VerticalStackLayout Spacing="8">
+            <VerticalStackLayout Spacing="6">
                 <Label Text="Пошта"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#111111" />
-                <Border BackgroundColor="#FFFFFF"
+                <Border x:Name="EmailBorder"
+                        BackgroundColor="#FFFFFF"
                         Stroke="#C8C8C8"
                         StrokeThickness="1.5"
                         Padding="14,4">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
-                    <Entry Placeholder="yourposthere@gmail.com"
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="yourposthere@gmail.com"
                            PlaceholderColor="#9E9E9E"
                            TextColor="#111111"
                            Keyboard="Email"
                            FontSize="15"
-                           BackgroundColor="Transparent" />
+                           BackgroundColor="Transparent"
+                           TextChanged="OnEmailTextChanged" />
                 </Border>
+                <Label x:Name="EmailErrorLabel"
+                       IsVisible="False"
+                       TextColor="#D92D20"
+                       FontSize="12" />
             </VerticalStackLayout>
 
             <!-- Password -->
-            <VerticalStackLayout Spacing="8">
+            <VerticalStackLayout Spacing="6">
                 <Label Text="Пароль"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#111111" />
-                <Border BackgroundColor="#FFFFFF"
+                <Border x:Name="PasswordBorder"
+                        BackgroundColor="#FFFFFF"
                         Stroke="#C8C8C8"
                         StrokeThickness="1.5"
                         Padding="14,4">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
-                    <Entry Placeholder="••••••••••"
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="••••••••••"
                            PlaceholderColor="#9E9E9E"
                            TextColor="#111111"
                            IsPassword="True"
                            FontSize="15"
-                           BackgroundColor="Transparent" />
+                           BackgroundColor="Transparent"
+                           TextChanged="OnPasswordTextChanged" />
                 </Border>
+                <Label x:Name="PasswordErrorLabel"
+                       IsVisible="False"
+                       TextColor="#D92D20"
+                       FontSize="12" />
 
                 <Label Text="Забули пароль?"
                        FontSize="14"
@@ -74,7 +88,7 @@
                     CornerRadius="12"
                     Margin="0,8,0,0"
                     Clicked="OnLoginClicked" />
-            
+
             <!-- Invite Code -->
             <Label FontSize="14"
                    HorizontalTextAlignment="Center"
@@ -84,8 +98,8 @@
                         <Span Text="Увійти до " />
                         <Span Text="гостьового акаунту дитини&#x0a;" FontAttributes="Bold" />
                         <Span Text="Ввести код запрошення"
-                                  TextColor="#6B5CE7"
-                                  TextDecorations="Underline">
+                              TextColor="#6B5CE7"
+                              TextDecorations="Underline">
                             <Span.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnInviteLinkTapped" />
                             </Span.GestureRecognizers>
