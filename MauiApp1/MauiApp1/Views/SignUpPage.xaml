@@ -11,12 +11,13 @@
             <VerticalStackLayout Grid.Row="1" Spacing="16">
 
                 <!-- Username -->
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="6">
                     <Label Text="Ім'я"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="UsernameBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -30,17 +31,23 @@
                                Keyboard="Text"
                                MaxLength="40"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnUsernameTextChanged" />
                     </Border>
+                    <Label x:Name="UsernameErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
                 </VerticalStackLayout>
 
                 <!-- Mail -->
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="6">
                     <Label Text="Пошта"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="EmailBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -53,17 +60,23 @@
                                TextColor="#111111"
                                Keyboard="Email"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnEmailTextChanged" />
                     </Border>
+                    <Label x:Name="EmailErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
                 </VerticalStackLayout>
 
                 <!-- Password -->
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="6">
                     <Label Text="Пароль"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="PasswordBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -76,17 +89,23 @@
                                TextColor="#111111"
                                IsPassword="True"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnPasswordTextChanged" />
                     </Border>
+                    <Label x:Name="PasswordErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
                 </VerticalStackLayout>
 
                 <!-- Confirm Password -->
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="6">
                     <Label Text="Підтвердіть пароль"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="ConfirmPasswordBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -99,8 +118,13 @@
                                TextColor="#111111"
                                IsPassword="True"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnConfirmPasswordTextChanged" />
                     </Border>
+                    <Label x:Name="ConfirmPasswordErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
                 </VerticalStackLayout>
 
                 <!-- Sign Up -->
