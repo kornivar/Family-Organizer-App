@@ -6,6 +6,8 @@ namespace MauiApp1.Views;
 
 public partial class GuestProfilesPage : ContentPage
 {
+    private static readonly Color DefaultStroke = Color.FromArgb("#C8C8C8");
+    private static readonly Color ErrorStroke = Color.FromArgb("#D92D20");
 
     private readonly ObservableCollection<GuestProfile> _profiles =
     [
@@ -14,7 +16,6 @@ public partial class GuestProfilesPage : ContentPage
     ];
 
     private GuestProfile? _selectedProfile;
-
 
     public GuestProfilesPage()
     {
@@ -29,15 +30,18 @@ public partial class GuestProfilesPage : ContentPage
         CreateModeScrollView.IsVisible = showCreate;
         BackToListButton.IsVisible = _profiles.Count > 0;
         HeaderTitleLabel.Text = showCreate ? "Новий гість" : "Гостьові акаунти";
-    }
 
+        if (showCreate)
+        {
+            ClearCreateErrors();
+        }
+    }
 
     private async void OnBackClicked(object sender, EventArgs e)
     {
         if (PasswordOverlay.IsVisible)
         {
-            PasswordOverlay.IsVisible = false;
-            _selectedProfile = null;
+            ClosePasswordOverlay();
             return;
         }
 
@@ -50,18 +54,11 @@ public partial class GuestProfilesPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
-
-    private void OnSwitchToCreateClicked(object sender, EventArgs e)
-    {
+    private void OnSwitchToCreateClicked(object sender, EventArgs e) =>
         SetMode(showCreate: true);
-    }
 
-
-    private void OnBackToListClicked(object sender, EventArgs e)
-    {
+    private void OnBackToListClicked(object sender, EventArgs e) =>
         SetMode(showCreate: false);
-    }
-
 
     private void OnUsePasswordToggled(object sender, ToggledEventArgs e)
     {
@@ -69,9 +66,9 @@ public partial class GuestProfilesPage : ContentPage
         if (!e.Value)
         {
             GuestPasswordEntry.Text = string.Empty;
+            ClearFieldError(GuestPasswordBorder, GuestPasswordErrorLabel);
         }
     }
-
 
     private async void OnProfileTapped(object sender, TappedEventArgs e)
     {
@@ -87,44 +84,53 @@ public partial class GuestProfilesPage : ContentPage
         }
 
         _selectedProfile = profile;
-        OverlayTitleLabel.Text = $"Пароль для {profile.DisplayName}";
+        OverlayTitleLabel.Text = $"PIN-код для {profile.DisplayName}";
         OverlayPasswordEntry.Text = string.Empty;
+        ClearFieldError(OverlayPasswordBorder, OverlayPasswordErrorLabel);
         PasswordOverlay.IsVisible = true;
     }
 
-    private void OnCancelPasswordOverlayClicked(object sender, EventArgs e)
+    private void OnCancelPasswordOverlayClicked(object sender, EventArgs e) =>
+        ClosePasswordOverlay();
+
+    private void ClosePasswordOverlay()
     {
         PasswordOverlay.IsVisible = false;
         _selectedProfile = null;
+        OverlayPasswordEntry.Text = string.Empty;
+        ClearFieldError(OverlayPasswordBorder, OverlayPasswordErrorLabel);
     }
-
 
     private async void OnConfirmPasswordOverlayClicked(object sender, EventArgs e)
     {
+        ClearFieldError(OverlayPasswordBorder, OverlayPasswordErrorLabel);
+
         var (isValid, errorMessage) = AuthValidationService.ValidatePin(OverlayPasswordEntry.Text);
         if (!isValid)
         {
-            await DisplayAlert("Помилка", errorMessage!, "OK");
+            SetFieldError(OverlayPasswordBorder, OverlayPasswordErrorLabel, errorMessage!);
             return;
         }
 
         // When connecting to the API, the PIN will be verified on the server
         _ = _selectedProfile;
 
-        PasswordOverlay.IsVisible = false;
-        _selectedProfile = null;
+        ClosePasswordOverlay();
 
         await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
     }
 
-
     private async void OnCreateGuestClicked(object sender, EventArgs e)
     {
+        ClearCreateErrors();
+
+        var hasErrors = false;
         var name = GuestNameEntry.Text?.Trim();
+
         if (string.IsNullOrWhiteSpace(name))
         {
-            await DisplayAlert("Помилка", "Введіть ім'я або нікнейм.", "OK");
-            return;
+            SetFieldError(GuestNameBorder, GuestNameErrorLabel, "Введіть ім'я або нікнейм.");
+            hasErrors = true;
         }
 
         var usePin = UsePasswordSwitch.IsToggled;
@@ -133,15 +139,20 @@ public partial class GuestProfilesPage : ContentPage
             var (isValid, errorMessage) = AuthValidationService.ValidatePin(GuestPasswordEntry.Text);
             if (!isValid)
             {
-                await DisplayAlert("Помилка", errorMessage!, "OK");
-                return;
+                SetFieldError(GuestPasswordBorder, GuestPasswordErrorLabel, errorMessage!);
+                hasErrors = true;
             }
+        }
+
+        if (hasErrors)
+        {
+            return;
         }
 
         _profiles.Add(new GuestProfile
         {
             Id = Guid.NewGuid().ToString("N"),
-            DisplayName = name,
+            DisplayName = name!,
             AvatarSource = "avatar_default.png",
             HasPassword = usePin
         });
@@ -149,7 +160,37 @@ public partial class GuestProfilesPage : ContentPage
         GuestNameEntry.Text = string.Empty;
         GuestPasswordEntry.Text = string.Empty;
         UsePasswordSwitch.IsToggled = false;
+        ClearCreateErrors();
 
         await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+    }
+
+    private void OnGuestNameTextChanged(object sender, TextChangedEventArgs e) =>
+        ClearFieldError(GuestNameBorder, GuestNameErrorLabel);
+
+    private void OnGuestPinTextChanged(object sender, TextChangedEventArgs e) =>
+        ClearFieldError(GuestPasswordBorder, GuestPasswordErrorLabel);
+
+    private void OnOverlayPinTextChanged(object sender, TextChangedEventArgs e) =>
+        ClearFieldError(OverlayPasswordBorder, OverlayPasswordErrorLabel);
+
+    private void ClearCreateErrors()
+    {
+        ClearFieldError(GuestNameBorder, GuestNameErrorLabel);
+        ClearFieldError(GuestPasswordBorder, GuestPasswordErrorLabel);
+    }
+
+    private static void SetFieldError(Border border, Label errorLabel, string message)
+    {
+        border.Stroke = ErrorStroke;
+        errorLabel.Text = message;
+        errorLabel.IsVisible = true;
+    }
+
+    private static void ClearFieldError(Border border, Label errorLabel)
+    {
+        border.Stroke = DefaultStroke;
+        errorLabel.Text = string.Empty;
+        errorLabel.IsVisible = false;
     }
 }

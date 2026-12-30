@@ -127,12 +127,13 @@
                        TextColor="#111111"
                        HorizontalTextAlignment="Center" />
 
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="6">
                     <Label Text="Ім'я або нікнейм"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="GuestNameBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -145,8 +146,13 @@
                                TextColor="#111111"
                                MaxLength="32"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnGuestNameTextChanged" />
                     </Border>
+                    <Label x:Name="GuestNameErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
                 </VerticalStackLayout>
 
                 <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
@@ -163,12 +169,13 @@
 
                 <VerticalStackLayout x:Name="GuestPasswordSection"
                                      IsVisible="False"
-                                     Spacing="8">
+                                     Spacing="6">
                     <Label Text="PIN-код (від 4 цифр)"
                            FontSize="16"
                            FontAttributes="Bold"
                            TextColor="#111111" />
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="GuestPasswordBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -183,8 +190,13 @@
                                MaxLength="8"
                                IsPassword="True"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnGuestPinTextChanged" />
                     </Border>
+                    <Label x:Name="GuestPasswordErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
                 </VerticalStackLayout>
 
                 <Button Text="Створити та увійти"
@@ -244,7 +256,8 @@
                            TextColor="#111111"
                            HorizontalTextAlignment="Center" />
 
-                    <Border BackgroundColor="#FFFFFF"
+                    <Border x:Name="OverlayPasswordBorder"
+                            BackgroundColor="#FFFFFF"
                             Stroke="#C8C8C8"
                             StrokeThickness="1.5"
                             Padding="14,4">
@@ -259,8 +272,13 @@
                                MaxLength="8"
                                IsPassword="True"
                                FontSize="15"
-                               BackgroundColor="Transparent" />
+                               BackgroundColor="Transparent"
+                               TextChanged="OnOverlayPinTextChanged" />
                     </Border>
+                    <Label x:Name="OverlayPasswordErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
 
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                         <Button Text="Скасувати"
