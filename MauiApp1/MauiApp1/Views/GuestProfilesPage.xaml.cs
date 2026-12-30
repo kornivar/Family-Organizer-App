@@ -28,7 +28,6 @@ public partial class GuestProfilesPage : ContentPage
     {
         ListModeGrid.IsVisible = !showCreate;
         CreateModeScrollView.IsVisible = showCreate;
-        BackToListButton.IsVisible = _profiles.Count > 0;
         HeaderTitleLabel.Text = showCreate ? "Новий гість" : "Гостьові акаунти";
 
         if (showCreate)
@@ -57,8 +56,6 @@ public partial class GuestProfilesPage : ContentPage
     private void OnSwitchToCreateClicked(object sender, EventArgs e) =>
         SetMode(showCreate: true);
 
-    private void OnBackToListClicked(object sender, EventArgs e) =>
-        SetMode(showCreate: false);
 
     private void OnUsePasswordToggled(object sender, ToggledEventArgs e)
     {
