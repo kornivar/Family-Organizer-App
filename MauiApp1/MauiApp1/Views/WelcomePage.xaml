@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Views.WelcomePage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FFFFFF">
+
+    <Grid
+        RowDefinitions="*,Auto"
+        RowSpacing="0"
+        Padding="0">
+
+        <!-- Content Area -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="0"
+            Padding="30">
+
+            <!-- Family Icon -->
+            <Image
+                Source="parents_128.png"
+                WidthRequest="140"
+                HeightRequest="140"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Aspect="AspectFit"
+                Margin="0,0,0,16" />
+
+            <!-- Title  -->
+            <Label
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                Margin="0,0,0,10"
+                SemanticProperties.HeadingLevel="Level1">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="To" TextColor="#7B5CE6" FontAttributes="Bold" />
+                        <Span Text="gether" TextColor="#111111" FontAttributes="Bold" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <!-- Subtitle -->
+            <Label
+                Text="Сімейний органайзер"
+                FontSize="16"
+                TextColor="#666666"
+                HorizontalTextAlignment="Center"
+                SemanticProperties.Description="Сімейний органайзер" />
+        </VerticalStackLayout>
+
+        <!-- Get Started Button -->
+        <Button
+            Grid.Row="1"
+            Text="Почати"
+            BackgroundColor="#7B5CE6"
+            TextColor="#FFFFFF"
+            FontAttributes="Bold"
+            FontSize="16"
+            Padding="20"
+            Margin="20"
+            CornerRadius="12"
+            Clicked="OnGetStartedClicked"
+            HorizontalOptions="Fill" />
+    </Grid>
+</ContentPage>

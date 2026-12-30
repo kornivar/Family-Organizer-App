@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Views.SignUpPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FFFFFF">
+
+    <ScrollView>
+        <Grid RowDefinitions="*,Auto,*" Padding="24,24">
+
+            <VerticalStackLayout Grid.Row="1" Spacing="16">
+
+                <!-- Username -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Ім'я"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111" />
+                    <Border x:Name="UsernameBorder"
+                            BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="UsernameEntry"
+                               Placeholder="Як до вас звертатися"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               Keyboard="Text"
+                               MaxLength="40"
+                               FontSize="15"
+                               BackgroundColor="Transparent"
+                               TextChanged="OnUsernameTextChanged" />
+                    </Border>
+                    <Label x:Name="UsernameErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
+                </VerticalStackLayout>
+
+                <!-- Mail -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Пошта"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111" />
+                    <Border x:Name="EmailBorder"
+                            BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="yourposthere@gmail.com"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               Keyboard="Email"
+                               FontSize="15"
+                               BackgroundColor="Transparent"
+                               TextChanged="OnEmailTextChanged" />
+                    </Border>
+                    <Label x:Name="EmailErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
+                </VerticalStackLayout>
+
+                <!-- Password -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Пароль"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111" />
+                    <Border x:Name="PasswordBorder"
+                            BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="••••••••••"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               IsPassword="True"
+                               FontSize="15"
+                               BackgroundColor="Transparent"
+                               TextChanged="OnPasswordTextChanged" />
+                    </Border>
+                    <Label x:Name="PasswordErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
+                </VerticalStackLayout>
+
+                <!-- Confirm Password -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Підтвердіть пароль"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111" />
+                    <Border x:Name="ConfirmPasswordBorder"
+                            BackgroundColor="#FFFFFF"
+                            Stroke="#C8C8C8"
+                            StrokeThickness="1.5"
+                            Padding="14,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="ConfirmPasswordEntry"
+                               Placeholder="••••••••••"
+                               PlaceholderColor="#9E9E9E"
+                               TextColor="#111111"
+                               IsPassword="True"
+                               FontSize="15"
+                               BackgroundColor="Transparent"
+                               TextChanged="OnConfirmPasswordTextChanged" />
+                    </Border>
+                    <Label x:Name="ConfirmPasswordErrorLabel"
+                           IsVisible="False"
+                           TextColor="#D92D20"
+                           FontSize="12" />
+                </VerticalStackLayout>
+
+                <!-- Sign Up -->
+                <Button Text="Зареєструватися"
+                        BackgroundColor="#7B5CE6"
+                        TextColor="#FFFFFF"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        Margin="0,8,0,0"
+                        Clicked="OnRegisterClicked" />
+
+                <!-- Already have account -->
+                <Label FontSize="14"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,4,0,0">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Вже є акаунт? " TextColor="#333333" />
+                            <Span Text="Увійти"
+                                  TextColor="#6B5CE7"
+                                  TextDecorations="Underline">
+                                <Span.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSignInTapped" />
+                                </Span.GestureRecognizers>
+                            </Span>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <!-- Invite Code -->
+                <Label FontSize="14"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,4">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Додати дитину до групи " />
+                            <Span Text="без реєстрації&#x0a;" FontAttributes="Bold" />
+                            <Span Text="Введіть код запрошення тут"
+                                  TextColor="#6B5CE7"
+                                  TextDecorations="Underline">
+                                <Span.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInviteLinkTapped" />
+                                </Span.GestureRecognizers>
+                            </Span>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <!-- Google Button -->
+                <Border BackgroundColor="#595959"
+                        StrokeThickness="0"
+                        HeightRequest="52"
+                        Padding="16,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnGoogleSignUpTapped" />
+                    </Border.GestureRecognizers>
+
+                    <HorizontalStackLayout HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           Spacing="12">
+                        <Image Source="google_icon_64.png"
+                               WidthRequest="24"
+                               HeightRequest="24"
+                               VerticalOptions="Center"
+                               Aspect="AspectFit" />
+                        <Label Text="Зареєструватися з Google"
+                               TextColor="#FFFFFF"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
