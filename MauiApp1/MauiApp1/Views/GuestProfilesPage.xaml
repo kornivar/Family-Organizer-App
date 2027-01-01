@@ -234,6 +234,9 @@
               Padding="24"
               Margin="0"
               IgnoreSafeArea="True">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnOverlayBackdropTapped" />
+            </Grid.GestureRecognizers>
 
             <Border BackgroundColor="#FFFFFF"
                     StrokeThickness="0"
@@ -242,6 +245,9 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
 
                 <VerticalStackLayout Spacing="14">
                     <Label x:Name="OverlayTitleLabel"
