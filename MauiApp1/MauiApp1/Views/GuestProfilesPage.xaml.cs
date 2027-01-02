@@ -57,8 +57,8 @@ public partial class GuestProfilesPage : ContentPage
         _isNavigating = true;
         try
         {
-            await Shell.Current.GoToAsync("..");
-        }
+        await Shell.Current.GoToAsync("..");
+    }
         finally
         {
             _isNavigating = false;
@@ -67,6 +67,7 @@ public partial class GuestProfilesPage : ContentPage
 
     private void OnSwitchToCreateClicked(object sender, EventArgs e) =>
         SetMode(showCreate: true);
+
 
     private void OnUsePasswordToggled(object sender, ToggledEventArgs e)
     {
@@ -84,7 +85,9 @@ public partial class GuestProfilesPage : ContentPage
             return;
 
         if (e.Parameter is not GuestProfile profile)
+        {
             return;
+        }
 
         if (!profile.HasPassword)
         {
@@ -156,7 +159,9 @@ public partial class GuestProfilesPage : ContentPage
         }
 
         if (hasErrors)
+        {
             return;
+        }
 
         _profiles.Add(new GuestProfile
         {
@@ -182,8 +187,8 @@ public partial class GuestProfilesPage : ContentPage
         _isNavigating = true;
         try
         {
-            await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
-        }
+        await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+    }
         finally
         {
             _isNavigating = false;

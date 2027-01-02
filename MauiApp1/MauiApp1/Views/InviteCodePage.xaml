@@ -21,44 +21,44 @@
             <Grid RowDefinitions="*,Auto,*" RowSpacing="12">
 
                 <VerticalStackLayout Grid.Row="1"
-                                     HorizontalOptions="Fill"
+                                 HorizontalOptions="Fill"
                                      Spacing="18">
 
                     <!-- Chain icon -->
-                    <Image Source="chain_invite_512.png"
-                           WidthRequest="84"
-                           HeightRequest="84"
-                           HorizontalOptions="Center"
-                           Aspect="AspectFit" />
+                <Image Source="chain_invite_512.png"
+                       WidthRequest="84"
+                       HeightRequest="84"
+                       HorizontalOptions="Center"
+                       Aspect="AspectFit" />
 
-                    <!-- Heading -->
-                    <Label Text="Приєднатися до сімейної групи"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           TextColor="#111111"
-                           HorizontalTextAlignment="Center" />
+                <!-- Heading -->
+                <Label Text="Приєднатися до сімейної групи"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111111"
+                       HorizontalTextAlignment="Center" />
 
-                    <!-- Invite code input -->
+                <!-- Invite code input -->
                     <VerticalStackLayout Spacing="6">
                         <Border x:Name="InviteCodeBorder"
                                 BackgroundColor="#FFFFFF"
-                                Stroke="#C8C8C8"
-                                StrokeThickness="1.5"
-                                Padding="14,4">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="14" />
-                            </Border.StrokeShape>
-                            <Entry x:Name="InviteCodeEntry"
+                        Stroke="#C8C8C8"
+                        StrokeThickness="1.5"
+                        Padding="14,4">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Entry x:Name="InviteCodeEntry"
                                    Placeholder="FAM-XXXXXX"
-                                   PlaceholderColor="#9E9E9E"
-                                   TextColor="#111111"
-                                   HorizontalTextAlignment="Center"
-                                   CharacterSpacing="1.5"
+                           PlaceholderColor="#9E9E9E"
+                           TextColor="#111111"
+                           HorizontalTextAlignment="Center"
+                           CharacterSpacing="1.5"
                                    MaxLength="10"
-                                   FontSize="16"
+                           FontSize="16"
                                    BackgroundColor="Transparent"
                                    TextChanged="OnInviteCodeTextChanged" />
-                        </Border>
+                </Border>
                         <Label x:Name="InviteCodeErrorLabel"
                                IsVisible="False"
                                TextColor="#D92D20"
@@ -66,44 +66,44 @@
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
 
-                    <!-- Join button -->
-                    <Button Text="Приєднатися"
-                            BackgroundColor="#7B5CE6"
-                            TextColor="#FFFFFF"
-                            FontSize="17"
-                            FontAttributes="Bold"
-                            HeightRequest="52"
-                            CornerRadius="12"
-                            Clicked="OnJoinClicked" />
+                <!-- Join button -->
+                <Button Text="Приєднатися"
+                        BackgroundColor="#7B5CE6"
+                        TextColor="#FFFFFF"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        Clicked="OnJoinClicked" />
 
-                    <!-- Hint + expandable explanation trigger -->
-                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
-                        <Label FontSize="14" HorizontalTextAlignment="Center">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="Немає запрошення? " TextColor="#333333" />
-                                    <Span Text="Як його одержати?"
-                                          TextColor="#6B5CE7"
-                                          TextDecorations="Underline">
-                                        <Span.GestureRecognizers>
-                                            <TapGestureRecognizer Tapped="OnHowToGetInviteTapped" />
-                                        </Span.GestureRecognizers>
-                                    </Span>
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
+                <!-- Hint + expandable explanation trigger -->
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label FontSize="14" HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Немає запрошення? " TextColor="#333333" />
+                                <Span Text="Як його одержати?"
+                                      TextColor="#6B5CE7"
+                                      TextDecorations="Underline">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnHowToGetInviteTapped" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
 
-                        <Label x:Name="ChildAccountToggleLabel"
-                               Text="Детальніше про гостьовий акаунт дитини ▾"
-                               FontSize="13"
-                               FontAttributes="Bold"
-                               TextColor="#6B5CE7"
-                               HorizontalTextAlignment="Center">
-                            <Label.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnToggleChildAccountInfoTapped" />
-                            </Label.GestureRecognizers>
-                        </Label>
-                    </VerticalStackLayout>
+                    <Label x:Name="ChildAccountToggleLabel"
+                           Text="Детальніше про гостьовий акаунт дитини ▾"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#6B5CE7"
+                           HorizontalTextAlignment="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnToggleChildAccountInfoTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
 
                 </VerticalStackLayout>
 

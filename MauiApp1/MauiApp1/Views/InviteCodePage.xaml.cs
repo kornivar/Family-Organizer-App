@@ -18,7 +18,7 @@ public partial class InviteCodePage : ContentPage
 
         var (isValid, errorMessage) = AuthValidationService.ValidateInviteCode(InviteCodeEntry.Text);
         if (!isValid)
-        {
+    {
             InviteCodeBorder.Stroke = ErrorStroke;
             InviteCodeErrorLabel.Text = errorMessage!;
             InviteCodeErrorLabel.IsVisible = true;
