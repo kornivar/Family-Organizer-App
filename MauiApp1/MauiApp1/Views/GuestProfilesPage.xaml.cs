@@ -16,6 +16,7 @@ public partial class GuestProfilesPage : ContentPage
     ];
 
     private GuestProfile? _selectedProfile;
+    private bool _isNavigating;
 
     public GuestProfilesPage()
     {
@@ -50,7 +51,18 @@ public partial class GuestProfilesPage : ContentPage
             return;
         }
 
+        if (_isNavigating)
+            return;
+
+        _isNavigating = true;
+        try
+        {
         await Shell.Current.GoToAsync("..");
+    }
+        finally
+        {
+            _isNavigating = false;
+        }
     }
 
     private void OnSwitchToCreateClicked(object sender, EventArgs e) =>
@@ -69,6 +81,9 @@ public partial class GuestProfilesPage : ContentPage
 
     private async void OnProfileTapped(object sender, TappedEventArgs e)
     {
+        if (PasswordOverlay.IsVisible || _isNavigating)
+            return;
+
         if (e.Parameter is not GuestProfile profile)
         {
             return;
@@ -76,7 +91,7 @@ public partial class GuestProfilesPage : ContentPage
 
         if (!profile.HasPassword)
         {
-            await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+            await NavigateToMainAsync();
             return;
         }
 
@@ -86,6 +101,9 @@ public partial class GuestProfilesPage : ContentPage
         ClearFieldError(OverlayPasswordBorder, OverlayPasswordErrorLabel);
         PasswordOverlay.IsVisible = true;
     }
+
+    private void OnOverlayBackdropTapped(object sender, TappedEventArgs e) =>
+        ClosePasswordOverlay();
 
     private void OnCancelPasswordOverlayClicked(object sender, EventArgs e) =>
         ClosePasswordOverlay();
@@ -113,8 +131,7 @@ public partial class GuestProfilesPage : ContentPage
         _ = _selectedProfile;
 
         ClosePasswordOverlay();
-
-        await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+        await NavigateToMainAsync();
     }
 
     private async void OnCreateGuestClicked(object sender, EventArgs e)
@@ -159,7 +176,23 @@ public partial class GuestProfilesPage : ContentPage
         UsePasswordSwitch.IsToggled = false;
         ClearCreateErrors();
 
+        await NavigateToMainAsync();
+    }
+
+    private async Task NavigateToMainAsync()
+    {
+        if (_isNavigating)
+            return;
+
+        _isNavigating = true;
+        try
+        {
         await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+    }
+        finally
+        {
+            _isNavigating = false;
+        }
     }
 
     private void OnGuestNameTextChanged(object sender, TextChangedEventArgs e) =>

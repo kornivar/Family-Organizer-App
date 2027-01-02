@@ -5,8 +5,12 @@ namespace MauiApp1.Services;
 
 public static class AuthValidationService
 {
+
+
     private static readonly Regex LetterRegex = new(@"\p{L}", RegexOptions.Compiled);
     private static readonly Regex SpecialCharRegex = new(@"[^a-zA-Zа-яА-ЯёЁіІїЇєЄґҐ0-9\s]", RegexOptions.Compiled);
+    private static readonly Regex InviteCodeRegex = new(@"^FAM-[A-Z0-9]{6}$", RegexOptions.Compiled);
+
 
     public static (bool IsValid, string? ErrorMessage) ValidatePin(string? pin)
     {
@@ -22,6 +26,7 @@ public static class AuthValidationService
 
         return (true, null);
     }
+
 
     public static (bool IsValid, string? ErrorMessage) ValidateEmail(string? email)
     {
@@ -48,6 +53,7 @@ public static class AuthValidationService
         return (true, null);
     }
 
+
     public static (bool IsValid, string? ErrorMessage) ValidatePassword(string? password)
     {
         if (string.IsNullOrEmpty(password))
@@ -61,6 +67,19 @@ public static class AuthValidationService
 
         if (!SpecialCharRegex.IsMatch(password))
             return (false, "Пароль має містити хоча б один спеціальний знак.");
+
+        return (true, null);
+    }
+
+
+    public static (bool IsValid, string? ErrorMessage) ValidateInviteCode(string? code)
+    {
+        if (string.IsNullOrWhiteSpace(code))
+            return (false, "Введіть код запрошення.");
+
+        var normalized = code.Trim().ToUpperInvariant();
+        if (!InviteCodeRegex.IsMatch(normalized))
+            return (false, "Формат коду: FAM-XXXXXX (6 літер або цифр).");
 
         return (true, null);
     }

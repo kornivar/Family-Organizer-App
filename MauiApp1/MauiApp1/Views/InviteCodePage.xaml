@@ -17,14 +17,14 @@
                      VerticalOptions="Center"
                      Clicked="OnBackClicked" />
 
-        <!-- Center content -->
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout VerticalOptions="Center"
-                                 HorizontalOptions="Fill"
-                                 Spacing="18"
-                                 Padding="0,24">
+            <Grid RowDefinitions="*,Auto,*" RowSpacing="12">
 
-                <!-- Broken/linked chain icon -->
+                <VerticalStackLayout Grid.Row="1"
+                                 HorizontalOptions="Fill"
+                                     Spacing="18">
+
+                    <!-- Chain icon -->
                 <Image Source="chain_invite_512.png"
                        WidthRequest="84"
                        HeightRequest="84"
@@ -39,7 +39,9 @@
                        HorizontalTextAlignment="Center" />
 
                 <!-- Invite code input -->
-                <Border BackgroundColor="#FFFFFF"
+                    <VerticalStackLayout Spacing="6">
+                        <Border x:Name="InviteCodeBorder"
+                                BackgroundColor="#FFFFFF"
                         Stroke="#C8C8C8"
                         StrokeThickness="1.5"
                         Padding="14,4">
@@ -47,15 +49,22 @@
                         <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
                     <Entry x:Name="InviteCodeEntry"
-                           Placeholder="xxx - xxx - xxx - xxx"
+                                   Placeholder="FAM-XXXXXX"
                            PlaceholderColor="#9E9E9E"
                            TextColor="#111111"
                            HorizontalTextAlignment="Center"
                            CharacterSpacing="1.5"
-                           MaxLength="25"
+                                   MaxLength="10"
                            FontSize="16"
-                           BackgroundColor="Transparent" />
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnInviteCodeTextChanged" />
                 </Border>
+                        <Label x:Name="InviteCodeErrorLabel"
+                               IsVisible="False"
+                               TextColor="#D92D20"
+                               FontSize="12"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
 
                 <!-- Join button -->
                 <Button Text="Приєднатися"
@@ -96,9 +105,14 @@
                     </Label>
                 </VerticalStackLayout>
 
+                </VerticalStackLayout>
+
                 <!-- Expandable technical explanation -->
-                <Border x:Name="ChildAccountInfoBorder"
+                <Border Grid.Row="2"
+                        x:Name="ChildAccountInfoBorder"
                         IsVisible="False"
+                        VerticalOptions="Start"
+                        Margin="0,8,0,16"
                         BackgroundColor="#F7F5FF"
                         Stroke="#D8CFFB"
                         StrokeThickness="1"
@@ -119,7 +133,7 @@
                     </Label>
                 </Border>
 
-            </VerticalStackLayout>
+            </Grid>
         </ScrollView>
     </Grid>
 </ContentPage>
